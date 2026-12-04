@@ -1,0 +1,45 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { articulos } from '../../lib/contenido.ts';
+import { fechaCorta } from '../../lib/formato.ts';
+import { experimentos } from '../../lab/experimentos.ts';
+
+export async function getStaticPaths() {
+  const lista = await articulos();
+  return lista.map((articulo, i) => ({
+    params: { id: articulo.id },
+    props: { articulo, anterior: lista[i + 1] },
+  }));
+}
+
+const { articulo, anterior } = Astro.props;
+const { Content, headings } = await render(articulo);
+const d = articulo.data;
+const indice = headings.filter((h) => h.depth === 2);
+const exp = experimentos.find((e) => e.paso === d.experimento);
+---
+<Base titulo={d.titulo} descripcion={d.resumen} seccion="blog">
+  <div class="lectura">
+    <aside class="lateral">
+      {indice.length > 1 && (
+        <>
+          <h5>En esta página</h5>
+          <ol>{indice.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </>
+      )}
+    </aside>
+    <article>
+      <header class="cab-articulo">
+        <div class="meta"><span>{d.tema}</span><time datetime={d.fecha.toISOString().slice(0, 10)}>{fechaCorta(d.fecha)}</time><span>{d.lectura} min de lectura</span></div>
+        <h1>{d.titulo}</h1>
+        <p class="entradilla">{d.resumen}</p>
+      </header>
+      <div class="cuerpo notas"><Content /></div>
+      <nav class="siguiente">
+        {anterior ? <a class="tarjeta" href={`/blog/${anterior.id}/`}><small>← anterior</small><strong>{anterior.data.titulo}</strong></a> : <span />}
+        {exp?.pagina && <a class="tarjeta" href={exp.pagina}><small>experimento relacionado →</small><strong>{exp.titulo}</strong></a>}
+      </nav>
+    </article>
+  </div>
+</Base>

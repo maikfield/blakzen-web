@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import TarjetaExperimento from '../../components/TarjetaExperimento.astro';
+import { experimentos, grupos, hilo } from '../../lab/experimentos.ts';
+---
+<Base titulo="Lab" descripcion="Experimentos interactivos para tocar la física." seccion="lab">
+  <section class="cab-pagina">
+    <div>
+      <span class="etiqueta">Laboratorio abierto</span>
+      <h1>Experimentos para <em style="color:var(--acento)">tocar</em> la física</h1>
+      <p>Cada experimento es una idea que se entiende mejor moviéndola. Todos llevan una <mark>nota de rigor</mark>: qué es analogía y qué es física establecida.</p>
+    </div>
+    <div><span class="nota-margen">el hilo va del espectro al fin del universo ↓</span></div>
+  </section>
+
+  <ol class="hilo" aria-label="Hilo del Lab">
+    {hilo.map((h) => <li class={h.hecho ? 'hecho' : 'falta'}>{h.texto}</li>)}
+  </ol>
+
+  <div class="filtros" role="group" aria-label="Filtrar por tema">
+    <button data-f="todo" aria-pressed="true">Todo · {experimentos.length}</button>
+    {Object.entries(grupos).map(([id, nombre]) => <button data-f={id} aria-pressed="false">{nombre}</button>)}
+  </div>
+
+  <div class="catalogo">{experimentos.map((exp) => <TarjetaExperimento exp={exp} />)}</div>
+</Base>
+
+<script>
+  const botones = document.querySelectorAll<HTMLButtonElement>('.filtros button');
+  botones.forEach((b) => b.addEventListener('click', () => {
+    botones.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    document.querySelectorAll<HTMLElement>('.catalogo .exp').forEach((e) => {
+      e.hidden = b.dataset.f !== 'todo' && e.dataset.cat !== b.dataset.f;
+    });
+  }));
+</script>

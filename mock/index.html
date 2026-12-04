@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blakzen · Ciencia, código y una mente que piensa distinto</title>
+<link rel="stylesheet" href="cuaderno.css">
+</head>
+<body>
+<header class="cabecera">
+  <div class="envoltura">
+    <a class="logo" href="index.html">blak<b>zen</b></a>
+    <nav class="menu">
+      <a href="#blog">Blog</a>
+      <a href="lab.html">Lab</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#ahora">Ahora</a>
+      <a href="#">Sobre mí</a>
+    </nav>
+  </div>
+</header>
+
+<main class="envoltura">
+  <section class="heroe">
+    <div>
+      <span class="etiqueta">Blog personal · laboratorio abierto</span>
+      <h1>Ciencia, código y una <em>mente</em> que piensa <mark>distinto</mark>.</h1>
+      <p class="intro">Soy Mikel. Exploro la física del universo, construyo herramientas abiertas y cuento cómo aprendo en público, con TDAH incluido.</p>
+      <div class="acciones">
+        <a class="boton principal" href="articulo.html">Leer el blog</a>
+        <a class="boton" href="lab.html">Abrir el Lab</a>
+      </div>
+      <span class="nota-margen">← todo lo que hay aquí es abierto</span>
+    </div>
+    <div class="lienzo tarjeta">
+      <canvas data-dibujo="onda"></canvas>
+      <span class="pie">experimento 01 · onda de un fotón</span>
+    </div>
+  </section>
+
+  <section class="bloque" id="blog">
+    <div class="bloque-cab"><h2><span class="num">01</span>Último en el blog</h2><a href="#">Todos los artículos →</a></div>
+    <div class="articulos">
+      <a class="articulo tarjeta grande" href="articulo.html">
+        <div class="meta"><span>Personal</span><span>27 jul 2026</span><span>4 min</span></div>
+        <h3>Bienvenidos al viaje: vibe coding, neurodivergencia y la búsqueda de mi propósito</h3>
+        <p>Este no va a ser un blog de IA, escrito por IA, maquetado por IA. Va a ser un blog construido con IA a nivel de código. Soy Mikel y esta es mi historia.</p>
+      </a>
+      <div class="lista-art">
+        <a class="articulo tarjeta" href="articulo.html">
+          <div class="meta"><span>Cosmología</span><span>29 may 2026</span></div>
+          <h3>La teoría de la manta fractal multiversal</h3>
+          <p>El Big Bang como tensión liberada y la luz como pliegue del tejido.</p>
+        </a>
+        <a class="articulo tarjeta" href="#">
+          <div class="meta"><span>Sistemas</span><span>borrador</span></div>
+          <h3>Un panel para mi casa: energía, dinero y tareas en una pared</h3>
+          <p>Por qué el valor está en cruzar los datos, no en tener seis apps.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="lab">
+    <div class="bloque-cab"><h2><span class="num">02</span>Lab</h2><a href="lab.html">12 experimentos →</a></div>
+    <div class="lab">
+      <a class="exp tarjeta" href="experimento.html"><canvas data-dibujo="manta"></canvas><div><span class="etiqueta">Cosmología</span><h4>El Big Bang como manta arrugada</h4><p>Estira el tejido y mira cómo se libera la tensión.</p></div></a>
+      <a class="exp tarjeta" href="#"><canvas data-dibujo="redshift"></canvas><div><span class="etiqueta">Espectro</span><h4>Redshift medible</h4><p>Aleja una galaxia y mide cuánto se enrojece su luz.</p></div></a>
+      <a class="exp tarjeta" href="#"><canvas data-dibujo="burbujas"></canvas><div><span class="etiqueta">Multiverso</span><h4>Multiverso de canicas</h4><p>Universos burbuja que nacen, crecen y chocan.</p></div></a>
+    </div>
+  </section>
+
+  <section class="bloque" id="proyectos">
+    <div class="bloque-cab"><h2><span class="num">03</span>Proyectos abiertos</h2><a href="#">GitHub →</a></div>
+    <div class="proyectos">
+      <a class="proyecto tarjeta" href="proyecto.html">
+        <span class="dominio">mapa.blakzen.com</span>
+        <h3>El mapa del agua y la energía</h3>
+        <p>Ríos, embalses, meteorología y electricidad de España en un mapa, con datos públicos y en directo.</p>
+        <div class="chips"><span class="chip">datos abiertos</span><span class="chip">Node</span><span class="chip">MIT</span></div>
+        <div class="enlaces"><span>Abrir el mapa</span><span>Código</span></div>
+      </a>
+      <a class="proyecto tarjeta" href="#">
+        <span class="dominio">hogar.blakzen.com · demo</span>
+        <h3>Hogar, el panel de la casa</h3>
+        <p>Energía, dinero y tareas en una tablet de pared, conectado a Home Assistant. Cada casa instala el suyo.</p>
+        <div class="chips"><span class="chip">Home Assistant</span><span class="chip">SvelteKit</span><span class="chip">autoalojado</span></div>
+        <div class="enlaces"><span>Ver la demo</span><span>Código</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="bloque" id="ahora">
+    <div class="ahora">
+      <div><div class="bloque-cab" style="margin:0"><h2><span class="num">04</span>Ahora</h2></div><p class="actualizado">actualizado el 4 dic 2026</p></div>
+      <ul>
+        <li><span>construyendo</span><div>Blakzen desde cero: esta web, el mapa y el panel del hogar, todo en abierto.</div></li>
+        <li><span>estudiando</span><div>Mecánica cuántica y relatividad, visualizando cada concepto con código.</div></li>
+        <li><span>leyendo</span><div><i>Un mundo feliz</i>, de Huxley: control tecnológico y felicidad condicionada.</div></li>
+        <li><span>escuchando</span><div>Ambient y lo-fi para concentrarme; el ruido blanco, aliado contra la hipersensibilidad.</div></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="pie-web">
+  <div class="envoltura"><span>blakzen.com · contenido y código abiertos</span><span class="mono">RSS · GitHub · Correo</span></div>
+</footer>
+<script src="dibujos.js"></script>
+</body>
+</html>

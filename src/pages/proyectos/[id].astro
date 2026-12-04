@@ -1,0 +1,41 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { proyectos } from '../../lib/contenido.ts';
+import { fechaCorta } from '../../lib/formato.ts';
+
+export async function getStaticPaths() {
+  return (await proyectos()).map((proyecto) => ({ params: { id: proyecto.id }, props: { proyecto } }));
+}
+
+const { proyecto } = Astro.props;
+const { Content } = await render(proyecto);
+const d = proyecto.data;
+---
+<Base titulo={d.titulo} descripcion={d.resumen} seccion="proyectos">
+  <section class="cab-pagina">
+    <div>
+      <p class="migas"><a href="/proyectos/">Proyectos</a> / {proyecto.id}</p>
+      <h1>{d.titulo}</h1>
+      <p>{d.resumen}</p>
+    </div>
+    {d.nota && <div><span class="nota-margen">{d.nota} ↓</span></div>}
+  </section>
+
+  <div class="ficha">
+    <div class="cuerpo" style="margin-top:0"><Content /></div>
+    <aside class="lado">
+      {d.enlaces.app ? <a class="boton principal" href={d.enlaces.app}>Abrir {d.dominio}</a> : <span class="boton" aria-disabled="true">{d.dominio}: pronto</span>}
+      {d.enlaces.codigo && <a class="boton" href={d.enlaces.codigo}>Ver el código</a>}
+      <div class="tarjeta">
+        <dl>
+          <dt>Estado</dt><dd>{d.estado}</dd>
+          <dt>Licencia</dt><dd>{d.licencia}</dd>
+          <dt>Pila</dt><dd>{d.pila}</dd>
+          <dt>Actualizado</dt><dd>{fechaCorta(d.actualizado)}</dd>
+        </dl>
+      </div>
+      {d.aviso && <div class="rigor"><strong>Aviso</strong><p>{d.aviso}</p></div>}
+    </aside>
+  </div>
+</Base>

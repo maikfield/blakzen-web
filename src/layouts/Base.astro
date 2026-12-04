@@ -1,0 +1,65 @@
+---
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource/caveat/500.css';
+import '../styles/cuaderno.css';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  seccion?: 'blog' | 'lab' | 'proyectos' | 'ahora' | 'sobre-mi';
+}
+
+const {
+  titulo,
+  descripcion = 'Blog personal y laboratorio abierto: ciencia, código y una mente que piensa distinto.',
+  seccion,
+} = Astro.props;
+const tituloCompleto = titulo ? `${titulo} · Blakzen` : 'Blakzen · Ciencia, código y una mente que piensa distinto';
+const menu = [
+  { href: '/blog/', texto: 'Blog', id: 'blog' },
+  { href: '/lab/', texto: 'Lab', id: 'lab' },
+  { href: '/proyectos/', texto: 'Proyectos', id: 'proyectos' },
+  { href: '/ahora/', texto: 'Ahora', id: 'ahora' },
+  { href: '/sobre-mi/', texto: 'Sobre mí', id: 'sobre-mi' },
+];
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{tituloCompleto}</title>
+  <meta name="description" content={descripcion}>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Blakzen" href="/rss.xml">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  <meta property="og:title" content={tituloCompleto}>
+  <meta property="og:description" content={descripcion}>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="envoltura">
+      <a class="logo" href="/">blak<b>zen</b></a>
+      <nav class="menu" aria-label="Secciones">
+        {menu.map((m) => (
+          <a href={m.href} class:list={{ activo: seccion === m.id }} aria-current={seccion === m.id ? 'page' : undefined}>{m.texto}</a>
+        ))}
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltura" data-pagefind-body>
+    <slot />
+  </main>
+
+  <footer class="pie-web">
+    <div class="envoltura">
+      <span>blakzen.com · contenido y código abiertos</span>
+      <span class="mono"><a href="/rss.xml">RSS</a> · <a href="https://github.com/">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>

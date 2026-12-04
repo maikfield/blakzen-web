@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import TarjetaArticulo from '../../components/TarjetaArticulo.astro';
+import { articulos } from '../../lib/contenido.ts';
+
+const lista = await articulos();
+---
+<Base titulo="Blog" seccion="blog">
+  <section class="cab-pagina">
+    <div>
+      <span class="etiqueta">Blog</span>
+      <h1>Lo que voy aprendiendo, en público</h1>
+      <p>Física, sistemas, código y cómo funciona una cabeza que piensa distinto.</p>
+    </div>
+    <div><span class="nota-margen">{lista.length} artículos y contando ↓</span></div>
+  </section>
+  <div class="lista-blog">{lista.map((a) => <TarjetaArticulo articulo={a} />)}</div>
+</Base>

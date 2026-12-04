@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab · Blakzen</title>
+<link rel="stylesheet" href="cuaderno.css">
+</head>
+<body>
+<header class="cabecera">
+  <div class="envoltura">
+    <a class="logo" href="index.html">blak<b>zen</b></a>
+    <nav class="menu">
+      <a href="index.html#blog">Blog</a>
+      <a href="lab.html" class="activo">Lab</a>
+      <a href="proyecto.html">Proyectos</a>
+      <a href="index.html#ahora">Ahora</a>
+      <a href="#">Sobre mí</a>
+    </nav>
+  </div>
+</header>
+
+<main class="envoltura">
+  <section class="cab-pagina">
+    <div>
+      <span class="etiqueta">Laboratorio abierto</span>
+      <h1>Experimentos para <em style="color:var(--acento)">tocar</em> la física</h1>
+      <p>Cada experimento es una idea que se entiende mejor moviéndola. Todos llevan una <mark>nota de rigor</mark>: qué es analogía y qué es física establecida.</p>
+    </div>
+    <div>
+      <span class="nota-margen">el hilo va del espectro al fin del universo ↓</span>
+    </div>
+  </section>
+
+  <ol class="hilo" aria-label="Hilo del Lab">
+    <li class="hecho">espectro</li><li class="hecho">cómo se mide</li><li class="hecho">qué es un fotón</li><li class="hecho">decaimiento</li><li class="falta">fotón como campo</li><li class="hecho">la manta</li><li class="hecho">Big Bang</li><li class="hecho">multiverso</li><li class="hecho">fin del universo</li>
+  </ol>
+
+  <div class="filtros" role="group" aria-label="Filtrar por tema">
+    <button data-f="todo" aria-pressed="true">Todo · 12</button>
+    <button data-f="cosmo" aria-pressed="false">Cosmología</button>
+    <button data-f="fisica" aria-pressed="false">Física y óptica</button>
+    <button data-f="astro" aria-pressed="false">Astronomía</button>
+  </div>
+
+  <div class="catalogo">
+    <a class="exp tarjeta" data-cat="fisica" href="#"><canvas data-dibujo="onda"></canvas><div><span class="paso">01</span><span class="etiqueta">Física</span><h4>Ondas de fotones</h4><p>Cambia la longitud de onda y mira cómo cambia la energía del fotón.</p></div></a>
+    <a class="exp tarjeta" data-cat="fisica" href="#"><canvas data-dibujo="espectro"></canvas><div><span class="paso">02</span><span class="etiqueta">Física</span><h4>Qué le hace cada onda a la materia</h4><p>Qué escala de la materia excita cada banda del espectro.</p></div></a>
+    <a class="exp tarjeta" data-cat="astro" href="#"><canvas data-dibujo="redshift"></canvas><div><span class="paso">03</span><span class="etiqueta">Astronomía</span><h4>Espectrógrafo virtual</h4><p>Cambia la fuente y reconoce sus líneas de emisión.</p></div></a>
+    <a class="exp tarjeta" data-cat="fisica" href="#"><canvas data-dibujo="escalera"></canvas><div><span class="paso">04</span><span class="etiqueta">Física cuántica</span><h4>La escalera del decaimiento</h4><p>Cómo cambia la energía de un fotón según el mecanismo.</p></div></a>
+    <div class="exp tarjeta pendiente" data-cat="fisica"><div><span class="paso">05</span><span class="etiqueta">Pendiente</span><h4>El fotón como perturbación de un campo</h4><p>Por hacer: el eslabón entre el fotón y la manta.</p></div></div>
+    <a class="exp tarjeta" data-cat="cosmo" href="experimento.html"><canvas data-dibujo="mantaEnergia"></canvas><div><span class="paso">06</span><span class="etiqueta">Cosmología · ancla</span><h4>La manta interactiva</h4><p>Inyecta energía en un punto del tejido. Al máximo, se rompe.</p></div></a>
+    <a class="exp tarjeta" data-cat="cosmo" href="#"><canvas data-dibujo="manta"></canvas><div><span class="paso">07</span><span class="etiqueta">Cosmología</span><h4>El Big Bang como manta arrugada</h4><p>Libera una malla comprimida: se expande sin centro externo.</p></div></a>
+    <a class="exp tarjeta" data-cat="cosmo" href="#"><canvas data-dibujo="redshift"></canvas><div><span class="paso">08</span><span class="etiqueta">Cosmología</span><h4>El estirador de universo</h4><p>Aumenta el factor de escala y estira una onda primordial.</p></div></a>
+    <a class="exp tarjeta" data-cat="cosmo" href="#"><canvas data-dibujo="burbujas"></canvas><div><span class="paso">09</span><span class="etiqueta">Cosmología</span><h4>Multiverso de canicas</h4><p>Burbujas-universo que nacen de la presión del campo.</p></div></a>
+    <a class="exp tarjeta" data-cat="fisica" href="#"><canvas data-dibujo="espejos"></canvas><div><span class="paso">10</span><span class="etiqueta">Óptica</span><h4>La caja de espejos</h4><p>Ajusta la reflectividad: la cavidad retiene o absorbe la luz.</p></div></a>
+    <a class="exp tarjeta" data-cat="astro" href="#"><canvas data-dibujo="espectro"></canvas><div><span class="paso">11</span><span class="etiqueta">Radioastronomía</span><h4>La línea de 21 cm</h4><p>Barre el cielo y encuentra el hidrógeno de la Vía Láctea.</p></div></a>
+    <a class="exp tarjeta" data-cat="cosmo" href="#"><canvas data-dibujo="eras"></canvas><div><span class="paso">12</span><span class="etiqueta">Cosmología</span><h4>Cronología del fin del universo</h4><p>Las eras cósmicas en una escala de tiempo logarítmica.</p></div></a>
+  </div>
+</main>
+
+<footer class="pie-web">
+  <div class="envoltura"><span>blakzen.com · contenido y código abiertos</span><span class="mono">RSS · GitHub · Correo</span></div>
+</footer>
+<script src="dibujos.js"></script>
+</body>
+</html>

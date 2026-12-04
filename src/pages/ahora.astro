@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { ahora } from '../lib/ahora.ts';
+---
+<Base titulo="Ahora" descripcion="En qué ando ahora mismo." seccion="ahora">
+  <section class="cab-pagina">
+    <div>
+      <span class="etiqueta">Ahora</span>
+      <h1>En qué ando</h1>
+      <p>Una foto de este momento. Si hace mucho que no cambia, es que estoy demasiado metido en algo.</p>
+    </div>
+    <div><span class="nota-margen">actualizado el {ahora.actualizado}</span></div>
+  </section>
+  <section class="ahora" style="grid-template-columns:1fr;padding-bottom:40px">
+    <ul>{ahora.lineas.map((l) => <li><span>{l.que}</span><div set:html={l.texto} /></li>)}</ul>
+  </section>
+</Base>

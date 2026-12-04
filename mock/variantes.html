@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blakzen · mock de estética</title>
+<style>
+/* ============ Base compartida ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 var(--f-texto);color:var(--tinta);background:var(--fondo);transition:background .3s,color .3s;padding-bottom:88px}
+a{color:inherit;text-decoration:none}
+.envoltura{max-width:1120px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--f-mono)}
+img,canvas{display:block}
+
+header.cabecera{position:sticky;top:0;z-index:10;background:var(--fondo-cab);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.cabecera .envoltura{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--f-logo);font-size:22px;font-weight:var(--peso-logo);letter-spacing:var(--esp-logo)}
+.logo b{color:var(--acento);font-weight:inherit}
+nav.menu{display:flex;gap:28px;font-size:15px}
+nav.menu a{color:var(--suave);padding:6px 0;border-bottom:2px solid transparent}
+nav.menu a:hover,nav.menu a.activo{color:var(--tinta);border-color:var(--acento)}
+
+.heroe{padding:96px 0 72px;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.etiqueta{font-family:var(--f-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--acento)}
+.heroe h1{font-family:var(--f-titulo);font-weight:var(--peso-titulo);font-size:var(--t-heroe);line-height:1.04;letter-spacing:var(--esp-titulo);margin:18px 0 22px}
+.heroe p.intro{font-size:20px;color:var(--suave);max-width:34em}
+.heroe .acciones{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.boton{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:var(--radio);font-weight:600;font-size:15px;border:1px solid var(--linea-fuerte)}
+.boton.principal{background:var(--acento);color:var(--sobre-acento);border-color:var(--acento)}
+.lienzo{position:relative;border:1px solid var(--linea);border-radius:var(--radio-grande);background:var(--superficie);overflow:hidden;aspect-ratio:4/3}
+.lienzo canvas{width:100%;height:100%}
+.lienzo .pie{position:absolute;left:16px;bottom:12px;font-family:var(--f-mono);font-size:12px;color:var(--suave)}
+
+section.bloque{padding:64px 0;border-top:1px solid var(--linea)}
+.bloque-cab{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:32px}
+.bloque-cab h2{font-family:var(--f-titulo);font-weight:var(--peso-titulo);font-size:var(--t-h2);letter-spacing:var(--esp-titulo)}
+.bloque-cab a{font-size:15px;color:var(--acento)}
+.num{font-family:var(--f-mono);color:var(--acento);margin-right:12px;font-size:.55em;vertical-align:.35em}
+
+.articulos{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
+.articulo{display:block;padding:28px;border:1px solid var(--linea);border-radius:var(--radio-grande);background:var(--superficie)}
+.articulo:hover{border-color:var(--linea-fuerte)}
+.articulo .meta{font-family:var(--f-mono);font-size:13px;color:var(--suave);display:flex;gap:14px}
+.articulo h3{font-family:var(--f-titulo);font-weight:var(--peso-titulo);font-size:28px;line-height:1.15;margin:14px 0 12px;letter-spacing:var(--esp-titulo)}
+.articulo p{color:var(--suave)}
+.articulo.grande h3{font-size:38px}
+.lista-art{display:grid;gap:28px}
+.lista-art .articulo h3{font-size:22px}
+
+.lab{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.exp{border:1px solid var(--linea);border-radius:var(--radio-grande);background:var(--superficie);overflow:hidden}
+.exp canvas{width:100%;height:150px;border-bottom:1px solid var(--linea)}
+.exp div{padding:18px 20px 22px}
+.exp h4{font-size:18px;font-weight:600;margin:6px 0 4px}
+.exp p{font-size:15px;color:var(--suave)}
+
+.proyectos{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.proyecto{padding:28px;border:1px solid var(--linea);border-radius:var(--radio-grande);background:var(--superficie);display:flex;flex-direction:column;gap:14px}
+.proyecto .dominio{font-family:var(--f-mono);font-size:14px;color:var(--acento)}
+.proyecto h3{font-family:var(--f-titulo);font-weight:var(--peso-titulo);font-size:30px;letter-spacing:var(--esp-titulo)}
+.proyecto p{color:var(--suave)}
+.proyecto .enlaces{display:flex;gap:20px;font-size:15px;margin-top:auto;padding-top:8px}
+.proyecto .enlaces a{border-bottom:1px solid var(--linea-fuerte)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-family:var(--f-mono);font-size:12px;padding:3px 10px;border:1px solid var(--linea);border-radius:99px;color:var(--suave)}
+
+.ahora{display:grid;grid-template-columns:1fr 2fr;gap:48px}
+.ahora ul{list-style:none;display:grid;gap:18px}
+.ahora li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding-bottom:18px;border-bottom:1px dashed var(--linea)}
+.ahora li span{font-family:var(--f-mono);font-size:13px;color:var(--acento);padding-top:3px}
+.ahora .actualizado{font-family:var(--f-mono);font-size:13px;color:var(--suave);margin-top:12px}
+
+footer.pie-web{border-top:1px solid var(--linea);padding:40px 0;font-size:14px;color:var(--suave)}
+footer.pie-web .envoltura{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* ============ Selector de estética (fuera del diseño) ============ */
+.selector{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:6px;padding:6px;background:#111;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.35);font:14px/1.2 -apple-system,system-ui,sans-serif}
+.selector button{all:unset;cursor:pointer;color:#bbb;padding:10px 16px;border-radius:9px;min-height:24px;text-align:left}
+.selector button small{display:block;font-size:11px;color:#777;margin-top:2px}
+.selector button[aria-pressed=true]{background:#fff;color:#111}
+.selector button[aria-pressed=true] small{color:#666}
+
+/* ============ A · Cuaderno de laboratorio ============ */
+body[data-tema=cuaderno]{
+  --fondo:#f5f1e8;--fondo-cab:rgba(245,241,232,.88);--superficie:#fbf9f4;--tinta:#1d1c1a;--suave:#5f5a52;
+  --linea:#ddd5c6;--linea-fuerte:#b8ad99;--acento:#2944c9;--sobre-acento:#fff;--marca:#d64a2b;
+  --f-texto:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --f-titulo:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--peso-titulo:600;--esp-titulo:-.01em;
+  --f-logo:"Iowan Old Style",Georgia,serif;--peso-logo:700;--esp-logo:-.01em;
+  --f-mono:ui-monospace,"SF Mono",Menlo,monospace;
+  --t-heroe:66px;--t-h2:38px;--radio:4px;--radio-grande:6px;
+  background-image:linear-gradient(var(--linea) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0) 0 0);
+  background-size:100% 32px;background-attachment:local;
+}
+body[data-tema=cuaderno]{background-image:linear-gradient(rgba(41,68,201,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(41,68,201,.06) 1px,transparent 1px);background-size:32px 32px}
+body[data-tema=cuaderno] .heroe h1 em{font-style:italic;color:var(--acento)}
+body[data-tema=cuaderno] .heroe h1 mark{background:linear-gradient(transparent 62%,rgba(214,74,43,.28) 62%);color:inherit}
+body[data-tema=cuaderno] .lienzo,body[data-tema=cuaderno] .articulo,body[data-tema=cuaderno] .exp,body[data-tema=cuaderno] .proyecto{box-shadow:3px 3px 0 var(--linea)}
+body[data-tema=cuaderno] .nota-margen{display:block}
+body[data-tema=cuaderno] .articulo .meta span:first-child{color:var(--marca)}
+body[data-tema=cuaderno] nav.menu{font-family:var(--f-mono);font-size:14px}
+
+/* ============ B · Observatorio ============ */
+body[data-tema=observatorio]{
+  --fondo:#06080c;--fondo-cab:rgba(6,8,12,.82);--superficie:#0d1117;--tinta:#e8edf2;--suave:#8b96a3;
+  --linea:#1c2430;--linea-fuerte:#2f3b4b;--acento:#33e1bf;--sobre-acento:#04140f;--marca:#7aa2ff;
+  --f-texto:-apple-system,"Inter",system-ui,sans-serif;
+  --f-titulo:-apple-system,"Inter",system-ui,sans-serif;--peso-titulo:600;--esp-titulo:-.025em;
+  --f-logo:ui-monospace,"SF Mono",Menlo,monospace;--peso-logo:600;--esp-logo:.02em;
+  --f-mono:ui-monospace,"SF Mono",Menlo,monospace;
+  --t-heroe:64px;--t-h2:34px;--radio:10px;--radio-grande:14px;
+  background-image:radial-gradient(1200px 600px at 75% -10%,rgba(51,225,191,.10),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(122,162,255,.08),transparent 60%);
+}
+body[data-tema=observatorio] .heroe h1 em{font-style:normal;background:linear-gradient(90deg,var(--acento),var(--marca));-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-tema=observatorio] .heroe h1 mark{background:none;color:inherit}
+body[data-tema=observatorio] .lienzo{box-shadow:0 0 0 1px rgba(51,225,191,.08),0 30px 80px -30px rgba(51,225,191,.25)}
+body[data-tema=observatorio] .logo::before{content:"~/";color:var(--suave)}
+body[data-tema=observatorio] .estrellas{display:block}
+
+/* ============ C · Sistema (editorial suizo) ============ */
+body[data-tema=sistema]{
+  --fondo:#ffffff;--fondo-cab:rgba(255,255,255,.92);--superficie:#ffffff;--tinta:#0b0b0b;--suave:#555;
+  --linea:#0b0b0b;--linea-fuerte:#0b0b0b;--acento:#ff4a00;--sobre-acento:#fff;--marca:#ff4a00;
+  --f-texto:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-titulo:"Helvetica Neue",Helvetica,Arial,sans-serif;--peso-titulo:700;--esp-titulo:-.035em;
+  --f-logo:"Helvetica Neue",Helvetica,Arial,sans-serif;--peso-logo:800;--esp-logo:-.04em;
+  --f-mono:ui-monospace,"SF Mono",Menlo,monospace;
+  --t-heroe:92px;--t-h2:54px;--radio:0;--radio-grande:0;
+}
+body[data-tema=sistema] .heroe{grid-template-columns:1fr;gap:40px;padding-top:72px}
+body[data-tema=sistema] .heroe h1{font-size:clamp(56px,9vw,112px);line-height:.92;max-width:11em}
+body[data-tema=sistema] .heroe h1 em{font-style:normal;color:var(--acento)}
+body[data-tema=sistema] .heroe h1 mark{background:none;color:inherit}
+body[data-tema=sistema] .lienzo{aspect-ratio:auto;height:220px;border-width:2px}
+body[data-tema=sistema] .articulo,body[data-tema=sistema] .exp,body[data-tema=sistema] .proyecto{border-width:2px}
+body[data-tema=sistema] section.bloque{border-top-width:2px}
+body[data-tema=sistema] .articulo:hover,body[data-tema=sistema] .proyecto:hover{background:var(--acento);color:#fff}
+body[data-tema=sistema] .articulo:hover p,body[data-tema=sistema] .articulo:hover .meta,body[data-tema=sistema] .proyecto:hover p,body[data-tema=sistema] .proyecto:hover .dominio{color:#fff}
+body[data-tema=sistema] .num{font-family:var(--f-titulo);font-weight:800;font-size:.9em;vertical-align:0;color:var(--acento)}
+body[data-tema=sistema] .boton{border-width:2px;text-transform:uppercase;letter-spacing:.04em;font-size:13px}
+body[data-tema=sistema] .chip{border-radius:0;border-color:var(--tinta);color:var(--tinta)}
+
+.nota-margen,.estrellas{display:none}
+.nota-margen{font-family:"Bradley Hand","Segoe Print",cursive;color:var(--marca);font-size:19px;transform:rotate(-2deg);margin-top:18px}
+.estrellas{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 22%,#fff8,transparent),radial-gradient(1px 1px at 72% 12%,#fff6,transparent),radial-gradient(1px 1px at 42% 68%,#fff5,transparent),radial-gradient(1.5px 1.5px at 88% 54%,#fff7,transparent),radial-gradient(1px 1px at 22% 84%,#fff4,transparent),radial-gradient(1px 1px at 58% 38%,#fff5,transparent),radial-gradient(1px 1px at 93% 88%,#fff4,transparent)}
+
+@media (max-width:860px){
+  .heroe,.articulos,.lab,.proyectos,.ahora{grid-template-columns:1fr}
+  nav.menu{display:none}
+  body[data-tema] .heroe h1{font-size:46px}
+}
+</style>
+</head>
+<body data-tema="cuaderno">
+<div class="estrellas"></div>
+
+<header class="cabecera">
+  <div class="envoltura">
+    <a class="logo" href="#">blak<b>zen</b></a>
+    <nav class="menu">
+      <a href="#blog" class="activo">Blog</a>
+      <a href="#lab">Lab</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#ahora">Ahora</a>
+      <a href="#">Sobre mí</a>
+    </nav>
+  </div>
+</header>
+
+<main class="envoltura">
+  <section class="heroe">
+    <div>
+      <span class="etiqueta">Blog personal · laboratorio abierto</span>
+      <h1>Ciencia, código y una <em>mente</em> que piensa <mark>distinto</mark>.</h1>
+      <p class="intro">Soy Mikel. Exploro la física del universo, construyo herramientas abiertas y cuento cómo aprendo en público, con TDAH incluido.</p>
+      <div class="acciones">
+        <a class="boton principal" href="#blog">Leer el blog</a>
+        <a class="boton" href="#lab">Abrir el Lab</a>
+      </div>
+      <span class="nota-margen">← todo lo que hay aquí es abierto</span>
+    </div>
+    <div class="lienzo">
+      <canvas id="onda"></canvas>
+      <span class="pie">experimento 01 · onda de un fotón, λ ajustable</span>
+    </div>
+  </section>
+
+  <section class="bloque" id="blog">
+    <div class="bloque-cab"><h2><span class="num">01</span>Último en el blog</h2><a href="#">Todos los artículos →</a></div>
+    <div class="articulos">
+      <a class="articulo grande" href="#">
+        <div class="meta"><span>Personal</span><span>27 jul 2026</span><span>4 min</span></div>
+        <h3>Bienvenidos al viaje: vibe coding, neurodivergencia y la búsqueda de mi propósito</h3>
+        <p>Este no va a ser un blog de IA, escrito por IA, maquetado por IA. Va a ser un blog construido con IA a nivel de código. Soy Mikel y esta es mi historia.</p>
+      </a>
+      <div class="lista-art">
+        <a class="articulo" href="#">
+          <div class="meta"><span>Cosmología</span><span>29 may 2026</span></div>
+          <h3>La teoría de la manta fractal multiversal</h3>
+          <p>El Big Bang como tensión liberada y la luz como pliegue del tejido.</p>
+        </a>
+        <a class="articulo" href="#">
+          <div class="meta"><span>Sistemas</span><span>borrador</span></div>
+          <h3>Un panel para mi casa: energía, dinero y tareas en una pared</h3>
+          <p>Por qué el valor está en cruzar los datos, no en tener seis apps.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="lab">
+    <div class="bloque-cab"><h2><span class="num">02</span>Lab</h2><a href="#">11 experimentos →</a></div>
+    <div class="lab">
+      <a class="exp" href="#"><canvas data-exp="manta"></canvas><div><span class="etiqueta">Cosmología</span><h4>El Big Bang como manta arrugada</h4><p>Estira el tejido y mira cómo se libera la tensión.</p></div></a>
+      <a class="exp" href="#"><canvas data-exp="redshift"></canvas><div><span class="etiqueta">Espectro</span><h4>Redshift medible</h4><p>Aleja una galaxia y mide cuánto se enrojece su luz.</p></div></a>
+      <a class="exp" href="#"><canvas data-exp="burbujas"></canvas><div><span class="etiqueta">Multiverso</span><h4>Multiverso de canicas</h4><p>Universos burbuja que nacen, crecen y chocan.</p></div></a>
+    </div>
+  </section>
+
+  <section class="bloque" id="proyectos">
+    <div class="bloque-cab"><h2><span class="num">03</span>Proyectos abiertos</h2><a href="#">GitHub →</a></div>
+    <div class="proyectos">
+      <a class="proyecto" href="#">
+        <span class="dominio">mapa.blakzen.com</span>
+        <h3>El mapa del agua y la energía</h3>
+        <p>Ríos, embalses, meteorología y electricidad de España en un mapa, con datos públicos y en directo.</p>
+        <div class="chips"><span class="chip">datos abiertos</span><span class="chip">Node</span><span class="chip">MIT</span></div>
+        <div class="enlaces"><span>Abrir el mapa</span><span>Código</span></div>
+      </a>
+      <a class="proyecto" href="#">
+        <span class="dominio">hogar.blakzen.com · demo</span>
+        <h3>Hogar, el panel de la casa</h3>
+        <p>Energía, dinero y tareas en una tablet de pared, conectado a Home Assistant. Cada casa instala el suyo.</p>
+        <div class="chips"><span class="chip">Home Assistant</span><span class="chip">SvelteKit</span><span class="chip">autoalojado</span></div>
+        <div class="enlaces"><span>Ver la demo</span><span>Código</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="bloque" id="ahora">
+    <div class="ahora">
+      <div class="bloque-cab" style="display:block"><h2><span class="num">04</span>Ahora</h2><p class="actualizado">actualizado el 4 dic 2026</p></div>
+      <ul>
+        <li><span>construyendo</span><div>Blakzen desde cero: esta web, el mapa y el panel del hogar, todo en abierto.</div></li>
+        <li><span>estudiando</span><div>Mecánica cuántica y relatividad, visualizando cada concepto con código.</div></li>
+        <li><span>leyendo</span><div><i>Un mundo feliz</i>, de Huxley: control tecnológico y felicidad condicionada.</div></li>
+        <li><span>escuchando</span><div>Ambient y lo-fi para concentrarme; el ruido blanco, aliado contra la hipersensibilidad.</div></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="pie-web">
+  <div class="envoltura"><span>blakzen.com · contenido y código abiertos</span><span class="mono">RSS · GitHub · Correo</span></div>
+</footer>
+
+<div class="selector" role="group" aria-label="Estética">
+  <button data-t="cuaderno" aria-pressed="true">A · Cuaderno<small>papel, serif, tinta azul</small></button>
+  <button data-t="observatorio" aria-pressed="false">B · Observatorio<small>oscuro, cosmos, turquesa</small></button>
+  <button data-t="sistema" aria-pressed="false">C · Sistema<small>suizo, rejilla, naranja</small></button>
+</div>
+
+<script>
+const css = n => getComputedStyle(document.body).getPropertyValue(n).trim();
+const botones = document.querySelectorAll('.selector button');
+function tema(t){
+  document.body.dataset.tema = t;
+  botones.forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+  history.replaceState(null, '', '#' + t);
+}
+botones.forEach(b => b.onclick = () => tema(b.dataset.t));
+const inicial = location.hash.slice(1);
+if (['cuaderno','observatorio','sistema'].includes(inicial)) tema(inicial);
+
+function preparar(c){
+  const r = c.getBoundingClientRect(), d = devicePixelRatio || 1;
+  if (c.width !== Math.round(r.width*d)) { c.width = Math.round(r.width*d); c.height = Math.round(r.height*d); }
+  const x = c.getContext('2d'); x.setTransform(d,0,0,d,0,0); return [x, r.width, r.height];
+}
+const dibujos = {
+  onda(c,t){
+    const [x,w,h] = preparar(c); x.clearRect(0,0,w,h);
+    const ac = css('--acento'), ma = css('--marca'), li = css('--linea');
+    x.strokeStyle = li; x.lineWidth = 1;
+    for (let i=0;i<w;i+=32){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke();}
+    x.beginPath(); x.moveTo(0,h/2); x.lineTo(w,h/2); x.stroke();
+    const lam = 90 + 50*Math.sin(t/2200);
+    for (const [col,fase,amp] of [[ac,0,.28],[ma,Math.PI/2,.14]]){
+      x.strokeStyle = col; x.lineWidth = col===ac?2.5:1.5; x.beginPath();
+      for (let i=0;i<=w;i+=2){ const env = Math.exp(-Math.pow((i-w/2)/(w*.32),2)); x.lineTo(i, h/2 + Math.sin(i/lam*2*Math.PI - t/300 + fase)*h*amp*env); }
+      x.stroke();
+    }
+    x.fillStyle = css('--suave'); x.font = '12px ui-monospace,Menlo,monospace';
+    x.fillText('λ = ' + Math.round(lam*5) + ' nm', 16, 24);
+  },
+  manta(c,t){
+    const [x,w,h] = preparar(c); x.clearRect(0,0,w,h); x.strokeStyle = css('--acento'); x.lineWidth = 1;
+    const cx=w/2, cy=h/2, k = 1 + .5*Math.sin(t/1400);
+    for (let j=0;j<=10;j++){ x.beginPath(); for (let i=0;i<=40;i++){ const px=i/40*w, py=j/10*h, dx=px-cx, dy=py-cy, d=Math.hypot(dx,dy)+1, f=k*900/(d+40); x.lineTo(px-dx/d*f*.4, py-dy/d*f*.4);} x.stroke(); }
+    for (let i=0;i<=16;i++){ x.beginPath(); for (let j=0;j<=20;j++){ const px=i/16*w, py=j/20*h, dx=px-cx, dy=py-cy, d=Math.hypot(dx,dy)+1, f=k*900/(d+40); x.lineTo(px-dx/d*f*.4, py-dy/d*f*.4);} x.stroke(); }
+  },
+  redshift(c,t){
+    const [x,w,h] = preparar(c); x.clearRect(0,0,w,h);
+    const z = (Math.sin(t/1600)+1)/2;
+    const g = x.createLinearGradient(0,0,w,0);
+    ['#6a3cff','#2f6bff','#19c3e6','#2ccf6a','#f2d23b','#ff8a1f','#e8332a'].forEach((c,i,a)=>g.addColorStop(i/(a.length-1),c));
+    x.fillStyle = g; x.fillRect(16,h/2-22,w-32,44);
+    x.fillStyle = css('--superficie');
+    for (const b of [.22,.41,.63]){ const px = 16 + (w-32)*(b + z*.25); x.fillRect(px-2,h/2-22,4,44); }
+    x.fillStyle = css('--suave'); x.font = '12px ui-monospace,Menlo,monospace'; x.fillText('z = ' + (z*.6).toFixed(2), 16, h-18);
+  },
+  burbujas(c,t){
+    const [x,w,h] = preparar(c); x.clearRect(0,0,w,h);
+    const cols = [css('--acento'), css('--marca'), css('--suave')];
+    for (let i=0;i<9;i++){ const s=(t/4000 + i*.37)%1, r = 8 + s*46, px = (i*97 % 100)/100*w, py = (i*53 % 100)/100*h;
+      x.globalAlpha = 1 - s; x.strokeStyle = cols[i%3]; x.lineWidth = 1.5; x.beginPath(); x.arc(px,py,r,0,Math.PI*2); x.stroke(); }
+    x.globalAlpha = 1;
+  }
+};
+const lienzos = [[document.getElementById('onda'),'onda'], ...[...document.querySelectorAll('[data-exp]')].map(c=>[c,c.dataset.exp])];
+(function bucle(t){ lienzos.forEach(([c,n]) => dibujos[n](c,t)); requestAnimationFrame(bucle); })(0);
+</script>
+</body>
+</html>

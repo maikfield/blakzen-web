@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { proyectos } from '../../lib/contenido.ts';
+
+const lista = await proyectos();
+---
+<Base titulo="Proyectos" seccion="proyectos">
+  <section class="cab-pagina">
+    <div>
+      <span class="etiqueta">Proyectos abiertos</span>
+      <h1>Herramientas que uso y comparto</h1>
+      <p>Cada una vive en su propio subdominio y su propio repositorio, con el código abierto.</p>
+    </div>
+  </section>
+  <div class="proyectos" style="padding-bottom:40px">
+    {lista.map((p) => (
+      <a class="proyecto tarjeta" href={`/proyectos/${p.id}/`}>
+        <span class="dominio">{p.data.dominio}</span>
+        <h3>{p.data.titulo}</h3>
+        <p>{p.data.resumen}</p>
+        <div class="chips">{p.data.chips.map((c) => <span class="chip">{c}</span>)}</div>
+      </a>
+    ))}
+  </div>
+</Base>

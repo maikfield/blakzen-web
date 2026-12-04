@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El mapa del agua y la energía · Proyectos · Blakzen</title>
+<link rel="stylesheet" href="cuaderno.css">
+</head>
+<body>
+<header class="cabecera">
+  <div class="envoltura">
+    <a class="logo" href="index.html">blak<b>zen</b></a>
+    <nav class="menu">
+      <a href="index.html#blog">Blog</a>
+      <a href="lab.html">Lab</a>
+      <a href="proyecto.html" class="activo">Proyectos</a>
+      <a href="index.html#ahora">Ahora</a>
+      <a href="#">Sobre mí</a>
+    </nav>
+  </div>
+</header>
+
+<main class="envoltura">
+  <section class="cab-pagina">
+    <div>
+      <p class="migas"><a href="index.html#proyectos">Proyectos</a> / mapa</p>
+      <h1>El mapa del agua y la energía</h1>
+      <p>Ríos, embalses, meteorología y electricidad de España en un solo mapa, con datos públicos y en directo.</p>
+    </div>
+    <div><span class="nota-margen">sin dependencias: un Node y listo ↓</span></div>
+  </section>
+
+  <div class="ficha">
+    <div>
+      <div class="captura tarjeta"><canvas data-dibujo="mapa"></canvas></div>
+      <p class="migas">El mapa tiene su propia identidad («Corriente», oscura); la ficha vive en el cuaderno.</p>
+
+      <h2>Qué es</h2>
+      <p>Un mapa a pantalla completa con cuatro capas: <strong>ríos</strong> (caudal y avisos de los aforos), <strong>embalses</strong> (reserva actual e histórico desde 1988), <strong>meteo</strong> (avisos y lluvia observada) y <strong>electricidad</strong> (generación, demanda e intercambios cada 5 minutos). Se puede filtrar por comunidad.</p>
+
+      <h2>De dónde salen los datos</h2>
+      <table class="tabla">
+        <thead><tr><th>Dato</th><th>Fuente</th><th>Cada</th></tr></thead>
+        <tbody>
+          <tr><td>Generación, demanda e intercambios</td><td>Red Eléctrica</td><td>5 min</td></tr>
+          <tr><td>Avisos meteorológicos</td><td>AEMET, vía Meteoalarm</td><td>10 min</td></tr>
+          <tr><td>Lluvia observada (564 pluviómetros)</td><td>SAIH de las confederaciones, ACA</td><td>tiempo real</td></tr>
+          <tr><td>Embalses (375) e histórico</td><td>MITECO, Boletín Hidrológico</td><td>semanal</td></tr>
+          <tr><td>Aforos de los ríos</td><td>SAIH, Hidrosur, SIRA Guadiana</td><td>tiempo real</td></tr>
+          <tr><td>Lluvia prevista (malla de 50 km)</td><td>Open-Meteo</td><td>diaria</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Cómo funciona</h2>
+      <div class="esquema"><span>fuentes públicas</span><i>→</i><span>servidor Node · proxy con caché</span><i>→</i><span>mapa (D3 + TopoJSON)</span></div>
+      <p style="margin-top:14px">El servidor no tiene dependencias: hace de proxy hacia cada fuente y guarda una caché, para no castigar a los organismos ni depender de que respondan rápido.</p>
+
+      <h2>Bitácora</h2>
+      <ol class="bitacora">
+        <li><time>22 nov 2026</time>Favicon «Marea» y hoja de datos plegable en móvil.</li>
+        <li><time>22 nov 2026</time>Rediseño: mapa a pantalla completa e identidad «Corriente».</li>
+        <li><time>20 nov 2026</time>Primera versión: agua y energía de España con datos públicos.</li>
+      </ol>
+
+      <h2>Contribuir</h2>
+      <p>El código es MIT. Lo que más ayuda: nuevas fuentes de aforos (Guadalquivir y Júcar solo llegan semanalmente) y probarlo en móvil.</p>
+    </div>
+
+    <aside class="lado">
+      <a class="boton principal" href="#">Abrir mapa.blakzen.com</a>
+      <a class="boton" href="#">Ver el código</a>
+      <div class="tarjeta">
+        <dl>
+          <dt>Estado</dt><dd>En marcha</dd>
+          <dt>Licencia</dt><dd>MIT</dd>
+          <dt>Pila</dt><dd>Node 20, D3</dd>
+          <dt>Datos</dt><dd>9 organismos públicos</dd>
+          <dt>Actualizado</dt><dd>22 nov 2026</dd>
+        </dl>
+      </div>
+      <div class="rigor">
+        <strong>Aviso</strong>
+        <p>Los datos son de sus organismos y se muestran tal cual se publican. No sirve para emergencias: para eso, AEMET y Protección Civil.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="pie-web">
+  <div class="envoltura"><span>blakzen.com · contenido y código abiertos</span><span class="mono">RSS · GitHub · Correo</span></div>
+</footer>
+<script src="dibujos.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { fechaCorta } from '../lib/formato.ts';
+
+interface Props { articulo: CollectionEntry<'blog'>; grande?: boolean }
+const { articulo, grande = false } = Astro.props;
+const d = articulo.data;
+---
+<a class:list={['articulo', 'tarjeta', { grande }]} href={`/blog/${articulo.id}/`}>
+  <div class="meta"><span>{d.tema}</span><span>{d.borrador ? 'borrador' : fechaCorta(d.fecha)}</span><span>{d.lectura} min</span></div>
+  <h3>{d.titulo}</h3>
+  <p>{d.resumen}</p>
+</a>

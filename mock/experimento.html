@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La manta interactiva · Lab · Blakzen</title>
+<link rel="stylesheet" href="cuaderno.css">
+</head>
+<body>
+<header class="cabecera">
+  <div class="envoltura">
+    <a class="logo" href="index.html">blak<b>zen</b></a>
+    <nav class="menu">
+      <a href="index.html#blog">Blog</a>
+      <a href="lab.html" class="activo">Lab</a>
+      <a href="proyecto.html">Proyectos</a>
+      <a href="index.html#ahora">Ahora</a>
+      <a href="#">Sobre mí</a>
+    </nav>
+  </div>
+</header>
+
+<main class="envoltura">
+  <div style="padding-top:36px">
+    <p class="migas"><a href="lab.html">Lab</a> / Cosmología / experimento 06 de 12</p>
+    <div class="cab-articulo" style="margin-top:12px">
+      <h1 style="font-size:46px;margin:8px 0 6px">La manta interactiva</h1>
+    </div>
+  </div>
+
+  <div class="experimento">
+    <div class="escenario tarjeta">
+      <canvas data-dibujo="mantaEnergia"></canvas>
+      <div class="lectura-dato"><span>energía <b data-energia-salida>40 %</b></span><span>curvatura <b data-curvatura>—</b></span></div>
+    </div>
+
+    <aside class="panel">
+      <div class="tarjeta">
+        <h3>Inyecta energía en el tejido</h3>
+        <p style="font-size:15px;color:var(--suave);margin-bottom:14px">A poca energía la arruga es ancha y plana. Al subirla se vuelve un pico cada vez más afilado.</p>
+        <label for="energia">Energía</label>
+        <input id="energia" type="range" min="0" max="100" value="40" data-energia>
+        <div class="fila"><span>0 %</span><span>100 %</span></div>
+        <div class="botones">
+          <button class="boton" data-reiniciar>Reiniciar</button>
+          <button class="boton principal" data-maximo>Al máximo</button>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Qué estás viendo</h3>
+        <p style="font-size:15px;color:var(--suave)">La malla es el espacio-tiempo como una manta. Un fotón no viaja <em>sobre</em> ella: es un pliegue de la propia tela. Cuanta más energía, más cerrado el pliegue.</p>
+        <span class="nota-margen" style="font-size:17px;margin-top:10px">prueba a llevarlo al 100 % →</span>
+      </div>
+
+      <div class="rigor">
+        <strong>Nota de rigor</strong>
+        <p>Es una analogía visual de la «teoría de la manta», no física establecida. En relatividad general la luz no curva el espacio-tiempo de forma apreciable, y un fotón por sí solo no forma un agujero negro.</p>
+      </div>
+
+      <a class="tarjeta" href="articulo.html" style="padding:18px 22px;display:block">
+        <span class="etiqueta">Se cuenta en</span>
+        <strong style="display:block;font-size:18px;margin-top:4px">La teoría de la manta fractal multiversal →</strong>
+      </a>
+    </aside>
+  </div>
+
+  <nav class="siguiente" style="margin:0 0 24px">
+    <a class="tarjeta" href="#"><small>← 05 · anterior</small><strong>El fotón como perturbación de un campo</strong></a>
+    <a class="tarjeta" href="#"><small>07 · siguiente →</small><strong>El Big Bang como manta arrugada</strong></a>
+  </nav>
+</main>
+
+<footer class="pie-web">
+  <div class="envoltura"><span>blakzen.com · contenido y código abiertos</span><span class="mono">Código del experimento en GitHub</span></div>
+</footer>
+<script src="dibujos.js"></script>
+</body>
+</html>

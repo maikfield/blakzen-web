@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Lienzo from '../components/Lienzo.svelte';
+import TarjetaArticulo from '../components/TarjetaArticulo.astro';
+import TarjetaExperimento from '../components/TarjetaExperimento.astro';
+import { articulos, proyectos } from '../lib/contenido.ts';
+import { experimentos } from '../lab/experimentos.ts';
+import { ahora } from '../lib/ahora.ts';
+
+const [principal, ...resto] = await articulos();
+const listaProyectos = await proyectos();
+const destacados = experimentos.filter((e) => [6, 7, 9].includes(e.paso));
+const publicados = experimentos.filter((e) => !e.pendiente).length;
+---
+<Base>
+  <section class="heroe">
+    <div>
+      <span class="etiqueta">Blog personal · laboratorio abierto</span>
+      <h1>Ciencia, código y una <em>mente</em> que piensa <mark>distinto</mark>.</h1>
+      <p class="intro">Soy Mikel. Exploro la física del universo, construyo herramientas abiertas y cuento cómo aprendo en público, con TDAH incluido.</p>
+      <div class="acciones">
+        <a class="boton principal" href="/blog/">Leer el blog</a>
+        <a class="boton" href="/lab/">Abrir el Lab</a>
+      </div>
+      <span class="nota-margen">← todo lo que hay aquí es abierto</span>
+    </div>
+    <div class="lienzo tarjeta">
+      <Lienzo client:load dibujo="onda" etiqueta="Onda de un fotón" />
+      <span class="pie">experimento 01 · onda de un fotón</span>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <div class="bloque-cab"><h2><span class="num">01</span>Último en el blog</h2><a href="/blog/">Todos los artículos →</a></div>
+    <div class="articulos">
+      {principal && <TarjetaArticulo articulo={principal} grande />}
+      <div class="lista-art">{resto.slice(0, 2).map((a) => <TarjetaArticulo articulo={a} />)}</div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <div class="bloque-cab"><h2><span class="num">02</span>Lab</h2><a href="/lab/">{publicados} experimentos →</a></div>
+    <div class="lab">{destacados.map((exp) => <TarjetaExperimento exp={exp} />)}</div>
+  </section>
+
+  <section class="bloque">
+    <div class="bloque-cab"><h2><span class="num">03</span>Proyectos abiertos</h2><a href="/proyectos/">Todos →</a></div>
+    <div class="proyectos">
+      {listaProyectos.map((p) => (
+        <a class="proyecto tarjeta" href={`/proyectos/${p.id}/`}>
+          <span class="dominio">{p.data.dominio}</span>
+          <h3>{p.data.titulo}</h3>
+          <p>{p.data.resumen}</p>
+          <div class="chips">{p.data.chips.map((c) => <span class="chip">{c}</span>)}</div>
+          <div class="enlaces"><span>Ver la ficha</span></div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="bloque">
+    <div class="ahora">
+      <div><div class="bloque-cab" style="margin:0"><h2><span class="num">04</span><a href="/ahora/">Ahora</a></h2></div><p class="actualizado">actualizado el {ahora.actualizado}</p></div>
+      <ul>{ahora.lineas.map((l) => <li><span>{l.que}</span><div set:html={l.texto} /></li>)}</ul>
+    </div>
+  </section>
+</Base>

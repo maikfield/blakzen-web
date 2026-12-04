@@ -1,0 +1,30 @@
+---
+titulo: "Hogar, el panel de la casa"
+resumen: "Energía, dinero y tareas en una tablet de pared, conectado a Home Assistant. Cada casa instala el suyo."
+dominio: "hogar.blakzen.com · demo"
+nota: "el código es abierto; tu casa, no"
+estado: "En uso en casa; se abrirá con una demo"
+licencia: "Por decidir"
+pila: "SvelteKit, SQLite, Home Assistant"
+actualizado: 2026-12-01
+chips: ["Home Assistant", "SvelteKit", "autoalojado"]
+enlaces: {}
+aviso: "La demo usa datos inventados. Ningún dato de una casa real sale nunca de esa casa."
+orden: 2
+---
+
+## Qué es
+
+Un panel para ver y manejar la casa desde un sitio: energía, dinero, tareas y, más adelante, salud y ejercicio. La pantalla principal es una tablet de pared en modo kiosko; el PC es la misma app en modo completo.
+
+No son seis apps bajo un menú: el valor está en cruzar los datos. Los kWh se convierten en euros de factura, la factura en presupuesto, y los datos generan tareas.
+
+## Cómo funciona
+
+Home Assistant es la fuente y el brazo ejecutor de la casa; el panel lee de él y, cuando actúa, lo hace a través de él y deja registro. El dinero se importa de los extractos del banco y es solo lectura: el panel nunca mueve dinero.
+
+## Principios
+
+- Lo manual siempre gana: una acción a mano pausa la regla automática.
+- Cada dato dice de cuándo es; si una fuente lleva tiempo sin datos, se ve.
+- Nada de formularios largos: lo que no entra solo, o en 10 segundos, no entra.
