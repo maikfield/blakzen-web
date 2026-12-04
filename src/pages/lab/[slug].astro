@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { experimentos, grupos } from '../../lab/experimentos.ts';
+import PorSlug from '../../experimentos/PorSlug.svelte';
+import { tienePagina } from '../../experimentos/index.ts';
+import { getEntry } from 'astro:content';
+
+export function getStaticPaths() {
+  return experimentos.filter((e) => tienePagina(e.slug)).map((exp) => ({ params: { slug: exp.slug }, props: { exp } }));
+}
+
+const { exp } = Astro.props;
+const articulo = exp.articulo ? await getEntry('blog', exp.articulo) : undefined;
+const enlace = (e?: (typeof experimentos)[number]) => (e && tienePagina(e.slug) ? `/lab/${e.slug}/` : '/lab/');
+const anterior = experimentos.find((e) => e.paso === exp.paso - 1);
+const siguiente = experimentos.find((e) => e.paso === exp.paso + 1);
+const dos = (n: number) => String(n).padStart(2, '0');
+---
+<Base titulo={exp.titulo} descripcion={exp.intro} seccion="lab">
+  <div style="padding-top:36px">
+    <p class="migas"><a href="/lab/">Lab</a> / {grupos[exp.grupo]} / experimento {dos(exp.paso)} de {experimentos.length}</p>
+    <h1 style="font-size:46px;font-weight:600;line-height:1.08;margin:14px 0 8px">{exp.titulo}</h1>
+    <p style="font-size:20px;color:var(--suave);max-width:40em">{exp.intro}</p>
+  </div>
+
+  <PorSlug client:load slug={exp.slug as any} />
+
+  <div class="extra-exp">
+    <div class="rigor"><strong>Nota de rigor</strong><p>{exp.rigor}</p></div>
+    {articulo && (
+      <a class="tarjeta" href={`/blog/${articulo.id}/`} style="padding:18px 22px;display:block">
+        <span class="etiqueta">Se cuenta en</span>
+        <strong style="display:block;font-size:18px;margin-top:4px">{articulo.data.titulo} →</strong>
+      </a>
+    )}
+  </div>
+
+  <nav class="siguiente" style="margin:0 0 24px">
+    {anterior ? <a class="tarjeta" href={enlace(anterior)}><small>← {dos(anterior.paso)} · anterior</small><strong>{anterior.titulo}</strong></a> : <span />}
+    {siguiente && <a class="tarjeta" href={enlace(siguiente)}><small>{dos(siguiente.paso)} · siguiente →</small><strong>{siguiente.titulo}</strong></a>}
+  </nav>
+</Base>

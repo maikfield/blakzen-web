@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import { articulos } from '../../lib/contenido.ts';
 import { fechaCorta } from '../../lib/formato.ts';
 import { experimentos } from '../../lab/experimentos.ts';
+import { tienePagina } from '../../experimentos/index.ts';
 
 export async function getStaticPaths() {
   const lista = await articulos();
@@ -38,7 +39,7 @@ const exp = experimentos.find((e) => e.paso === d.experimento);
       <div class="cuerpo notas"><Content /></div>
       <nav class="siguiente">
         {anterior ? <a class="tarjeta" href={`/blog/${anterior.id}/`}><small>← anterior</small><strong>{anterior.data.titulo}</strong></a> : <span />}
-        {exp?.pagina && <a class="tarjeta" href={exp.pagina}><small>experimento relacionado →</small><strong>{exp.titulo}</strong></a>}
+        {exp && tienePagina(exp.slug) && <a class="tarjeta" href={`/lab/${exp.slug}/`}><small>experimento relacionado →</small><strong>{exp.titulo}</strong></a>}
       </nav>
     </article>
   </div>

@@ -1,17 +1,19 @@
 ---
 import Lienzo from './Lienzo.svelte';
 import type { Experimento } from '../lab/experimentos.ts';
+import { tienePagina } from '../experimentos/index.ts';
 
 interface Props { exp: Experimento }
 const { exp } = Astro.props;
-const Etiqueta = exp.pagina ? 'a' : 'div';
+const pagina = tienePagina(exp.slug) ? `/lab/${exp.slug}/` : undefined;
+const Etiqueta = pagina ? 'a' : 'div';
 ---
 {exp.pendiente ? (
   <div class="exp tarjeta pendiente" data-cat={exp.grupo}>
     <div class="texto"><span class="paso">{String(exp.paso).padStart(2, '0')}</span><span class="etiqueta">Pendiente</span><h4>{exp.titulo}</h4><p>{exp.intro}</p></div>
   </div>
 ) : (
-  <Etiqueta class="exp tarjeta" data-cat={exp.grupo} href={exp.pagina}>
+  <Etiqueta class="exp tarjeta" data-cat={exp.grupo} href={pagina}>
     <div class="miniatura"><Lienzo client:visible dibujo={exp.dibujo!} etiqueta={exp.titulo} /></div>
     <div class="texto"><span class="paso">{String(exp.paso).padStart(2, '0')}</span><span class="etiqueta">{exp.tema}</span><h4>{exp.titulo}</h4><p>{exp.intro}</p></div>
   </Etiqueta>

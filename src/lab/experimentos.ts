@@ -3,6 +3,8 @@ import type { NombreDibujo } from './dibujos.ts';
 export type Grupo = 'cosmo' | 'fisica' | 'astro';
 
 export interface Experimento {
+  /** Dirección de su página: /lab/<slug>/ */
+  slug: string;
   paso: number;
   titulo: string;
   tema: string;
@@ -11,8 +13,8 @@ export interface Experimento {
   /** Qué es analogía y qué es física establecida. */
   rigor: string;
   dibujo?: NombreDibujo;
-  /** Página propia del experimento, si ya la tiene. */
-  pagina?: string;
+  /** Artículo del blog que lo cuenta (su id). */
+  articulo?: string;
   pendiente?: boolean;
 }
 
@@ -36,39 +38,39 @@ export const hilo = [
 ];
 
 export const experimentos: Experimento[] = [
-  { paso: 1, titulo: 'Ondas de fotones', tema: 'Física', grupo: 'fisica', dibujo: 'onda',
+  { slug: 'ondas-de-fotones', paso: 1, titulo: 'Ondas de fotones', tema: 'Física', grupo: 'fisica', dibujo: 'onda',
     intro: 'Cambia la longitud de onda y mira cómo cambia la energía del fotón.',
     rigor: 'La onda dibujada es una representación del campo electromagnético, no la trayectoria de una partícula.' },
-  { paso: 2, titulo: 'Qué le hace cada onda a la materia', tema: 'Física', grupo: 'fisica', dibujo: 'espectro',
+  { slug: 'materia', paso: 2, titulo: 'Qué le hace cada onda a la materia', tema: 'Física', grupo: 'fisica', dibujo: 'espectro',
     intro: 'Qué escala de la materia excita cada banda del espectro.',
     rigor: 'Las fronteras entre bandas son aproximadas: la interacción depende también del material y de la energía exacta.' },
-  { paso: 3, titulo: 'Espectrógrafo virtual', tema: 'Astronomía', grupo: 'astro', dibujo: 'redshift',
+  { slug: 'espectrografo', paso: 3, titulo: 'Espectrógrafo virtual', tema: 'Astronomía', grupo: 'astro', dibujo: 'redshift',
     intro: 'Cambia la fuente y reconoce sus líneas de emisión.',
     rigor: 'La composición real de una fuente se determina con calibración, resolución y análisis espectral.' },
-  { paso: 4, titulo: 'La escalera del decaimiento', tema: 'Física cuántica', grupo: 'fisica', dibujo: 'escalera',
+  { slug: 'decaimiento', paso: 4, titulo: 'La escalera del decaimiento', tema: 'Física cuántica', grupo: 'fisica', dibujo: 'escalera',
     intro: 'Cómo cambia la energía de un fotón según el mecanismo.',
     rigor: 'Un fotón no pierde energía por un decaimiento espontáneo en el vacío; aquí se muestran procesos simplificados.' },
-  { paso: 5, titulo: 'El fotón como perturbación de un campo', tema: 'Física', grupo: 'fisica', pendiente: true,
+  { slug: 'foton-campo', paso: 5, titulo: 'El fotón como perturbación de un campo', tema: 'Física', grupo: 'fisica', pendiente: true,
     intro: 'Por hacer: el eslabón entre el fotón y la manta.', rigor: '' },
-  { paso: 6, titulo: 'La manta interactiva', tema: 'Cosmología · ancla', grupo: 'cosmo', dibujo: 'mantaEnergia', pagina: '/lab/la-manta/',
+  { slug: 'la-manta', paso: 6, titulo: 'La manta interactiva', tema: 'Cosmología · ancla', grupo: 'cosmo', dibujo: 'mantaEnergia', articulo: 'la-teoria-de-la-manta',
     intro: 'Inyecta energía en un punto del tejido. Al máximo, se rompe.',
     rigor: 'Es una analogía visual de la «teoría de la manta», no física establecida. En relatividad general la luz no curva el espacio-tiempo de forma apreciable, y un fotón por sí solo no forma un agujero negro.' },
-  { paso: 7, titulo: 'El Big Bang como manta arrugada', tema: 'Cosmología', grupo: 'cosmo', dibujo: 'manta',
+  { slug: 'big-bang', paso: 7, titulo: 'El Big Bang como manta arrugada', tema: 'Cosmología', grupo: 'cosmo', dibujo: 'manta',
     intro: 'Libera una malla comprimida: se expande sin centro externo.',
     rigor: 'Es una analogía geométrica: la cosmología estándar no describe el Big Bang como una manta que se desenrolla dentro de un espacio exterior.' },
-  { paso: 8, titulo: 'El estirador de universo', tema: 'Cosmología', grupo: 'cosmo', dibujo: 'redshift',
+  { slug: 'estirador', paso: 8, titulo: 'El estirador de universo', tema: 'Cosmología', grupo: 'cosmo', dibujo: 'redshift',
     intro: 'Aumenta el factor de escala y estira una onda primordial.',
     rigor: 'El redshift cosmológico describe el estiramiento de la longitud de onda por la expansión del espacio.' },
-  { paso: 9, titulo: 'Multiverso de canicas', tema: 'Cosmología', grupo: 'cosmo', dibujo: 'burbujas',
+  { slug: 'multiverso', paso: 9, titulo: 'Multiverso de canicas', tema: 'Cosmología', grupo: 'cosmo', dibujo: 'burbujas',
     intro: 'Burbujas-universo que nacen de la presión del campo.',
     rigor: 'La inflación eterna y los universos burbuja son hipótesis teóricas, no observaciones confirmadas.' },
-  { paso: 10, titulo: 'La caja de espejos', tema: 'Óptica', grupo: 'fisica', dibujo: 'espejos',
+  { slug: 'caja-de-espejos', paso: 10, titulo: 'La caja de espejos', tema: 'Óptica', grupo: 'fisica', dibujo: 'espejos',
     intro: 'Ajusta la reflectividad: la cavidad retiene o absorbe la luz.',
     rigor: 'Los espejos reales siempre absorben una fracción de la energía; el 100 % es un límite ideal.' },
-  { paso: 11, titulo: 'La línea de 21 cm', tema: 'Radioastronomía', grupo: 'astro', dibujo: 'espectro',
+  { slug: 'linea-21-cm', paso: 11, titulo: 'La línea de 21 cm', tema: 'Radioastronomía', grupo: 'astro', dibujo: 'espectro',
     intro: 'Barre el cielo y encuentra el hidrógeno de la Vía Láctea.',
     rigor: 'La señal real requiere antena, receptor, calibración y muchas horas de integración.' },
-  { paso: 12, titulo: 'Cronología del fin del universo', tema: 'Cosmología', grupo: 'cosmo', dibujo: 'eras',
+  { slug: 'fin-del-universo', paso: 12, titulo: 'Cronología del fin del universo', tema: 'Cosmología', grupo: 'cosmo', dibujo: 'eras',
     intro: 'Las eras cósmicas en una escala de tiempo logarítmica.',
     rigor: 'Las fechas más lejanas son escenarios teóricos y dependen de física aún no resuelta.' },
 ];
