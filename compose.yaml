@@ -1,0 +1,16 @@
+# Arranque con un solo comando, igual en el Mac, en el mini PC o desde SB:
+#   docker compose up -d --build
+# La web es estática: no necesita variables, volúmenes ni secretos.
+services:
+  web:
+    build: .
+    image: blakzen-web:local
+    container_name: blakzen-web
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
