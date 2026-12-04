@@ -62,3 +62,8 @@ Para SB, que construye la imagen desde el repositorio de GitHub (`Dockerfile` o 
 - **Sin variables, volúmenes ni secretos**: todo lo que sirve está en la imagen.
 - **Sin contraseña**: es una web pública. Las apps privadas (como el panel de Hogar) van aparte y sí la llevan.
 - Cabeceras de seguridad y caché en `despliegue/nginx.conf` (los recursos de `/_astro/` se cachean un año).
+
+## Licencia
+
+- Código: [MIT](LICENSE).
+- Contenido (artículos, fichas y experimentos como obra): [CC BY 4.0](LICENSE-CONTENIDO.md).
