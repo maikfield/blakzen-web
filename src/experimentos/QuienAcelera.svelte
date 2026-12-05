@@ -232,10 +232,15 @@
       if (aGiro !== null && giro >= T_MIN && giro <= T_MAX && aGiro <= A_MAX) {
         const mx = gx(giro), my = y1(aGiro), texto = 'empieza a acelerar';
         punto(mx, my, 5, c.marca);
-        // A la izquierda, sobre la curva, si cabe sin pisar el borde ni la franja del principio.
-        const tope = Math.max(izq + 8, nace === null ? 0 : gx(nace));
-        if (mx - 10 - x.measureText(texto).width >= tope - 4) { x.textAlign = 'right'; rotulo(texto, mx - 10, my - 9, c.tinta, false); }
-        else { x.textAlign = 'left'; rotulo(texto, mx + 10, Math.min(my + 18, inf1 - 6), c.tinta, true); }
+        // A la izquierda, sobre la curva, si cabe sin pisar el borde ni la franja del principio:
+        // en una línea o, si no, en dos. Como último recurso, a la derecha y por debajo.
+        const sitioLibre = mx - 10 - Math.max(izq + 8, nace === null ? 0 : gx(nace)) + 4;
+        const [linea1, linea2] = ['empieza a', 'acelerar'];
+        if (x.measureText(texto).width <= sitioLibre) { x.textAlign = 'right'; rotulo(texto, mx - 10, my - 9, c.tinta, false); }
+        else if (Math.max(x.measureText(linea1).width, x.measureText(linea2).width) <= sitioLibre) {
+          x.textAlign = 'right';
+          rotulo(linea1, mx - 10, my - 24, c.tinta, false); rotulo(linea2, mx - 10, my - 9, c.tinta, false);
+        } else { x.textAlign = 'left'; rotulo(texto, mx + 10, Math.min(my + 18, inf1 - 6), c.tinta, true); }
       }
 
       // Con sitio a la derecha, cada línea lleva su nombre donde acaba.
