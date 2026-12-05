@@ -222,3 +222,17 @@ footer.pie-web .envoltura{display:flex;justify-content:space-between;gap:20px;fl
 .observa p{margin-top:6px}
 .extra-exp{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:820px;margin-bottom:28px}
 @media (max-width:860px){.extra-exp{grid-template-columns:1fr}}
+/* Las columnas del experimento encogen aunque lleven dentro algo ancho, como una tabla */
+.experimento>*{min-width:0}
+/* Bajo el lienzo: el mando del tiempo y los datos de la gráfica en una tabla */
+.tiempo-exp{margin-top:16px;padding:16px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:end}
+@media (max-width:620px){.tiempo-exp{grid-template-columns:1fr}}
+.datos-exp{margin-top:12px}
+.datos-exp summary{cursor:pointer;width:fit-content;padding:8px 0;font-family:var(--f-mono);font-size:13px;color:var(--suave)}
+.datos-exp .rollo{overflow-x:auto;margin-top:4px;border:1px solid var(--linea);border-radius:var(--radio-grande)}
+.datos-exp p{margin-top:8px;font-size:13px;color:var(--suave)}
+.datos-exp .tabla th,.datos-exp .tabla td{padding:10px 8px}
+.datos-exp .tabla tr>:first-child{padding-left:14px}
+.datos-exp tbody th{font:inherit;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--tinta);white-space:nowrap}
+.datos-exp .tabla td{font-family:var(--f-mono);font-size:13px;color:var(--tinta);white-space:nowrap}
+.datos-exp tbody tr:last-child>*{border-bottom:0;border-top:1px solid var(--linea-fuerte)}

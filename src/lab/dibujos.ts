@@ -160,5 +160,26 @@ const espejos: Dibujo = (c, t) => {
   x.stroke();
 };
 
-export const dibujos = { onda, manta, redshift, burbujas, mantaEnergia, espectro, escalera, eras, espejos } satisfies Record<string, Dibujo>;
+/** Historia de la expansión: frena (azul) hasta que la tensión de la tela la acelera (rojo). */
+const aceleracion: Dibujo = (c, t) => {
+  const [x, w, h] = preparar(c);
+  // a(τ) ∝ senh^(2/3)(τ): materia y tensión. Deja de frenar donde senh²(τ) = 1/2.
+  const FIN = 2.5, GIRO = Math.asinh(Math.SQRT1_2);
+  const a = (u: number) => Math.sinh(u) ** (2 / 3), tope = a(FIN);
+  const px = (u: number) => 16 + (u / FIN) * (w - 32), py = (u: number) => h - 20 - (a(u) / tope) * (h - 52);
+  x.strokeStyle = css('--linea-fuerte'); x.lineWidth = 1;
+  x.beginPath(); x.moveTo(16, h - 20); x.lineTo(w - 16, h - 20); x.stroke();
+  x.lineWidth = 2.5; x.lineCap = 'round'; x.lineJoin = 'round';
+  for (const [tinta, u0, u1] of [[css('--acento'), 0, GIRO], [css('--marca'), GIRO, FIN]] as const) {
+    x.strokeStyle = tinta; x.beginPath();
+    for (let i = 0; i <= 60; i++) { const u = u0 + ((u1 - u0) * i) / 60; x.lineTo(px(u), py(u)); }
+    x.stroke();
+  }
+  const u = ((t / 6000) % 1) * FIN;
+  x.fillStyle = css('--superficie'); x.beginPath(); x.arc(px(u), py(u), 7, 0, Math.PI * 2); x.fill();
+  x.fillStyle = css('--tinta'); x.beginPath(); x.arc(px(u), py(u), 5, 0, Math.PI * 2); x.fill();
+  x.fillStyle = css('--suave'); x.font = MONO; x.fillText(u < GIRO ? 'frena' : 'acelera', 16, 24);
+};
+
+export const dibujos = { onda, manta, redshift, burbujas, mantaEnergia, espectro, escalera, eras, espejos, aceleracion } satisfies Record<string, Dibujo>;
 export type NombreDibujo = keyof typeof dibujos;

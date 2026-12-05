@@ -9,7 +9,8 @@ import { ahora } from '../lib/ahora.ts';
 
 const [principal, ...resto] = await articulos();
 const listaProyectos = await proyectos();
-const destacados = experimentos.filter((e) => [6, 7, 9].includes(e.paso));
+// Por slug y no por número de paso: los pasos se renumeran al añadir experimentos.
+const destacados = experimentos.filter((e) => ['la-manta', 'big-bang', 'multiverso'].includes(e.slug));
 const publicados = experimentos.filter((e) => !e.pendiente).length;
 ---
 <Base>
